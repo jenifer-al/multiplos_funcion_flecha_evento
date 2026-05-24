@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>MULTIPLOS CON FUNCIÓN FLECHA Y EVENTO</title>
+</head>
+<!-- El body ocupa el 100% de la altura y el degradado fluye sin cortes -->
+<body class="min-h-screen bg-linear-to-r from-cyan-300 to-cyan-200 font-sans p-4">
+
+    <!-- CONTENEDOR CENTRAL: Mantiene el diseño controlado y elegante en monitores grandes -->
+    <div class="max-w-7xl mx-auto w-full">
+
+        <!-- HEADER RESPONSIVO: Ambos logos visibles en línea desde los 320px -->
+        <header class="mx-auto mt-2 flex flex-row items-center justify-between gap-2 border-2 border-cyan-600 bg-linear-to-r from-cyan-400 to-cyan-200 p-2 rounded-2xl sm:p-3 md:p-4 md:gap-12">
+            <!-- Primer logo: Ahora visible desde 320px (w-10) y escala en pantallas mayores -->
+            <img class="w-10 h-10 sm:w-14 sm:h-14 md:w-20 md:h-20 object-contain rounded-xl" src="imagenes/multiplos.jpg" alt="imagen de manos estilo comic"/>
+            
+            <!-- Título: Centrado y con texto fluido adaptado al espacio compacto -->
+            <h1 class="text-center font-bold text-cyan-700 text-xs xs:text-sm sm:text-lg md:text-2xl lg:text-4xl flex-1 px-1 leading-tight"> 
+                MULTIPLOS CON FUNCIÓN FLECHA Y EVENTO
+            </h1>
+            
+            <!-- Segundo logo: Simétrico al primero para mantener el equilibrio visual en 320px -->
+            <img class="w-10 h-10 sm:w-14 sm:h-14 md:w-20 md:h-20 object-contain rounded-xl" src="imagenes/multiplos.jpg" alt="imagen de manos estilo comic"/>   
+        </header>
+
+        <main class="mt-6">
+            <!-- DETAILS (INSTRUCCIONES) RESPONSIVAS -->
+            <details class="mb-8 bg-linear-to-r from-cyan-300 to-cyan-100 rounded-2xl border border-cyan-400/30 overflow-hidden">
+                <summary class="bg-linear-to-r from-cyan-600 to-cyan-500 rounded-t-2xl text-white font-bold p-3 cursor-pointer select-none hover:from-cyan-700">
+                    4.7. Múltiplos
+                </summary>
+                <p class="p-4 text-cyan-900 leading-relaxed text-sm md:text-base">
+                    Haz un programa que pregunte al usuario/a dos números enteros que identificarás (id) como dividendo y divisor respectivamente.<br><br>
+                    El divisor deberá estar comprendido entre 2 y 7.<br>
+                    En caso contrario, el programa deberá mostrar un mensaje de error.<br><br>
+                    Si el divisor es correcto (2-7) muestra en pantalla si el dividendo es múltiplo del divisor, o no.<br><br>
+                    <span class="font-semibold text-cyan-800">Pista:</span> Usar el operador de módulo (%)  
+                </p>
+            </details>
+
+            <!-- FORMULARIO DE ENTRADA RESPONSIVO -->
+            <div class="flex flex-col xl:flex-row items-center justify-between gap-4 border-2 w-full mx-auto sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-full p-4 rounded-2xl border-cyan-600 bg-cyan-500 shadow-md">
+                
+                <!-- Grupo 1: Dividendo -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto">
+                    <label for="dividendo" class="w-full sm:w-auto text-center sm:text-left font-bold text-white rounded-xl px-3 py-1.5 bg-cyan-700 text-sm md:text-base">
+                        Introduce el primer número entero:
+                    </label>
+                    <input class="w-full sm:w-24 border-2 text-sm border-solid rounded-xl text-center text-cyan-700 font-bold border-cyan-400 p-1.5 bg-white focus:outline-hidden focus:border-green-600" type="number" id="dividendo">
+                </div>
+
+                <!-- Grupo 2: Divisor -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto">
+                    <label for="divisor" class="w-full sm:w-auto text-center sm:text-left font-bold text-white rounded-xl px-3 py-1.5 bg-cyan-700 text-sm md:text-base">
+                        Introduce el segundo número entero:
+                    </label>
+                    <input class="w-full sm:w-24 border-2 text-sm border-solid rounded-xl text-center text-cyan-700 font-bold border-cyan-400 p-1.5 bg-white focus:outline-hidden focus:border-green-600" type="number" id="divisor">
+                </div>
+
+                <!-- Botón Estrecho en Móvil (w-max) y adaptativo -->
+                <button id="multiplos" class="w-max mx-auto sm:w-auto border-2 rounded-xl border-cyan-600 bg-cyan-600 text-white font-extrabold cursor-pointer text-xs px-4 py-1.5 sm:text-base sm:px-4 sm:py-1.5 lg:px-6 lg:py-2 transition-all duration-300 hover:bg-green-500 hover:shadow-lg hover:shadow-teal-400/50" type="button">
+                    Mostrar
+                </button>
+
+                <!-- Zona de Resultado -->
+                <p class="text-white font-bold text-center xl:text-left min-h-[1.5rem] px-2" id="resultado"></p>
+            </div>    
+
+            <!-- IMAGEN INFERIOR (GIF) -->
+            <div class="flex justify-center mt-12 md:mt-16">
+                <img class="w-full max-w-[200px] md:max-w-xs h-auto saturate-75 drop-shadow-md" src="imagenes/cinco.gif" alt="imagen de números"/>
+            </div>
+
+        </main>          
+    </div>
+
+    <script src="js/multiplos.js"></script>
+</body>
+</html>
